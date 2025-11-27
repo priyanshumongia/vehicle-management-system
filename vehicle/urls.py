@@ -40,8 +40,6 @@ urlpatterns = [
 
 
 
-    # path("reset_password/", views.reset_password, name="reset_password"),
-
 
 
 
@@ -49,4 +47,4 @@ urlpatterns = [
 
 
     
-]
+] 
