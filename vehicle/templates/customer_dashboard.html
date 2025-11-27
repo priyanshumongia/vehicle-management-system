@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+    <title>{% block title %}Vehicle Management{% endblock %}</title>
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+    {%block navbar%}
+    <nav class="navbar">
+        <h2 class="logo">Vehicle Management </h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-danger">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+    </nav>
+    {%endblock%}
+
+
+  
+    <div class="sidebar">
+        <h3 class="sidebar-title">Menu</h3>
+        
+
+        <a href="{% url 'customer_dashboard' %}" class="sidebar-link">HOME</a>
+        
+        <a href="{% url 'customer_vehicle_list' %}" class="sidebar-link">Vehicle List</a>
+        <a href="{% url 'customer_mechanic_list' %}" class="sidebar-link">Mechanic List</a>
+
+        <a href="{% url 'customer_vehicle_add' %}" class="sidebar-link">ADD Vehicle</a>
+        {% comment %} <a href="{% url 'download_excel' %}" class="sidebar-link">Download Report Excel</a> {% endcomment %}
+    </div>
+
+  
+    <div class="messages">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+
+    <main class="content-area">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

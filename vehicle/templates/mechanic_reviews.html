@@ -1,0 +1,21 @@
+{%load static%}
+<h2>Reviews for {{ mechanic.first_name }} {{ mechanic.last_name }}</h2>
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+<a href="{% url 'mechanic_list' %}">
+    <button class="btn">Back</button>
+</a>
+
+<hr>
+
+{% if reviews %}
+    {% for r in reviews %}
+        <div class="review-box">
+            <p>⭐ Rating: {{ r.rating }}/5</p>
+            <p>{{ r.Comment }}</p>
+            <p><strong>By:</strong> {{ r.customer.first_name }} {{ r.customer.last_name }}</p>
+            <hr>
+        </div>  
+    {% endfor %}
+{% else %}
+    <p>No reviews available.</p>
+{% endif %}

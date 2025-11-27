@@ -1,0 +1,221 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/edit_vehicle.css' %}">
+
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <title>ADD VEHICLE</title>
+</head>
+<body>
+   <form id="editvehicleForm" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <h2 style='text-align:center;'>EDIT VEHICLE DETALIS </h2>
+
+
+    <div class="form-group">
+      <label for="vehicle_owner">Vehicle Owner Name:</label>
+      <input type="text" id="vehicle_owner" name="vehicle_owner" value="{{ vehicle.vehicle_owner}}" >
+      {% if errors.vehicle_owner %}
+        <p style="color:red;">{{ errors.vehicle_owner }}</p>
+    {% endif %}
+      <div id="vehicle_owner-error" class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="vehicle_name">Vehicle Name:</label>
+      <input type="text" id="vehicle_name" name="vehicle_name" value="{{vehicle.vehicle_name }}" >
+      {% if errors.vehicle_name %}
+        <p style="color:red;">{{ errors.vehicle_name }}</p>
+    {% endif %}
+      <div id="vehicle-name-error" class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="manufacturer">Manufacturer:</label>
+      <input type="text" id="manufacturer" name="manufacturer" value="{{ vehicle.manufacturer}}" >
+
+      {% if errors.manufacturer %}
+        <p style="color:red;">{{ errors.manufacturer }}</p>
+    {% endif %}
+      <div id="manufacturer-error" class="error"></div>
+    </div>
+
+
+    <div class="form-group">
+      <label for="model"> Model:</label>
+      <input type="text" id="model" name="model" value="{{vehicle.model }}" >
+      {% if errors.model %}
+        <p style="color:red;">{{ errors.model }}</p>
+    {% endif %}
+      <div id="model-error" class="error"></div>
+    </div>
+
+
+    <div class="form-group">
+      <label for="registration_number"> Registration Number:</label>
+      <input type="text" id="registration_number" name="registration_number" value="{{ vehicle.registration_number }}"  >
+      {% if errors.registration_number %}
+        <p style="color:red;">{{ errors.registration_number }}</p>
+    {% endif %}
+      <div id="registration_number-error" class="error"></div>
+    </div>
+
+
+
+    <div class="form-group">
+      <label for="color"> Vehicle Color:</label>
+      <input type="text" id="color" name="color" value="{{vehicle.color}}" >
+      {% if errors.color %}
+        <p style="color:red;">{{ errors.color}}</p>
+    {% endif %}
+      <div id="color-error" class="error"></div>
+    </div>
+
+    <div class="form-group">
+    <label>Vehicle Image:</label>
+
+    {% if vehicle.image %}
+        <img src="{{ vehicle.image.url }}" width="120" class="preview-img"><br>
+        {% if errors.image%}
+        <p style="color:red;">{{ errors.image }}</p>
+    {% endif %}
+        <small>Upload new image to replace:</small>
+    {% else %}
+        <p>No image uploaded</p>
+    {% endif %}
+
+    <input type="file" id="image" name="image" accept="image/*">
+    </div>
+
+    <div class="form-group">
+    <label>Vehicle Document:</label>
+
+    {% if vehicle.document %}
+        <a href="{{ vehicle.document.url }}" target="_blank">Open Current Document</a><br>
+        <small>Upload new document to replace:</small>
+    {% else %}
+        <p>No document uploaded</p>
+    {% endif %}
+
+    <input type="file" id="document" name="document" accept=".pdf,.doc,.docx,.txt,.xlsx">
+</div>
+
+
+
+
+
+
+   
+
+
+
+
+
+        
+
+
+   
+
+
+    <button type="submit">UPDATE</button>
+  </form>
+
+
+
+    
+
+</body>
+
+
+<script>
+$(document).ready(function () {
+
+    $("#editvehicleForm").submit(function (e) {
+        let valid = true;
+        $(".error").text("");
+
+        let vehicle_owner = $("#vehicle_owner").val().trim();
+        if (vehicle_owner === "") {
+            $("#vehicle_owner-error").text("Vehicle owner name is required");
+            valid = false;
+        } else if (!/^[A-Za-z]+$/.test(vehicle_name)) {
+            $("#vehicle_owner-error").text("Only letters allowed");
+            valid = false;
+        }
+
+        let vehicle_name = $("#vehicle_name").val().trim();
+        if (vehicle_name === "") {
+            $("#vehicle-name-error").text("Vehicle name is required");
+            valid = false;
+        } else if (!/^[A-Za-z]+$/.test(vehicle_name)) {
+            $("#vehicle-name-error").text("Only letters allowed");
+            valid = false;
+        }
+
+        let manufacturer = $("#manufacturer").val().trim();
+        if (manufacturer === "") {
+            $("#manufacturer-error").text("Manufacturer is required");
+            valid = false;
+        } else if (!/^[A-Za-z]+$/.test(manufacturer)) {
+            $("#manufacturer-error").text("Only letters allowed");
+            valid = false;
+        }
+
+        let model = $("#model").val().trim();
+        if (model === "") {
+            $("#model-error").text("Model is required");
+            valid = false;
+        } else if (!/^[A-Za-z0-9]+$/.test(model)) {
+            $("#model-error").text("Model must be numbers only");
+            valid = false;
+        }
+
+        let registration_number = $("#registration_number").val().trim();
+        if (registration_number === "") {
+            $("#registration_number-error").text("Registration number is required");
+            valid = false;
+        } else if (!/^[A-Za-z0-9]+$/.test(registration_number)) {
+            $("#registration_number-error").text("Only letters and numbers allowed");
+            valid = false;
+        }
+
+        let color = $("#color").val().trim();
+        if (color === "") {
+            $("#color-error").text("Color is required");
+            valid = false;
+        } else if (!/^[A-Za-z]+$/.test(color)) {
+            $("#color-error").text("Only letters allowed");
+            valid = false;
+        }
+
+        // IMAGE VALIDATION (ONLY IF USER SELECTS NEW IMAGE)
+        let image = $("#image").val().trim();
+        if (image !== "") {
+            let allowedImages = /\.(jpg|jpeg|png|gif|webp)$/i;
+            if (!allowedImages.test(image)) {
+                $("#image-error").text("Only JPG, PNG, GIF, WEBP allowed");
+                valid = false;
+            }
+        }
+
+        // DOCUMENT VALIDATION (ONLY IF USER SELECTS NEW DOCUMENT)
+        let doc = $("#document").val().trim();
+        if (doc !== "") {
+            let allowedDocs = /\.(pdf|doc|docx|txt|xlsx)$/i;
+            if (!allowedDocs.test(doc)) {
+                $("#document-error").text("Only PDF, DOC, DOCX, TXT, XLSX allowed");
+                valid = false;
+            }
+        }
+
+        if (!valid) e.preventDefault();
+    });
+
+});
+</script>
+</html>
